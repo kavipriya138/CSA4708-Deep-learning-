@@ -1,0 +1,31 @@
+import networkx as nx
+import matplotlib.pyplot as plt
+
+G = nx.DiGraph()
+
+# RNN time steps
+for i in range(4):
+
+    G.add_node(f"Input {i}")
+    G.add_node(f"Hidden {i}")
+    G.add_node(f"Output {i}")
+
+    G.add_edge(f"Input {i}", f"Hidden {i}")
+    G.add_edge(f"Hidden {i}", f"Output {i}")
+
+    if i > 0:
+        G.add_edge(f"Hidden {i-1}", f"Hidden {i}")
+
+pos = nx.spring_layout(G, seed=42)
+
+nx.draw(
+    G,
+    pos,
+    with_labels=True,
+    node_color='lightblue',
+    node_size=2500,
+    arrows=True
+)
+
+plt.title("Unfolded RNN Architecture")
+plt.show()
