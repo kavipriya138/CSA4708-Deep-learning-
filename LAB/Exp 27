@@ -1,0 +1,39 @@
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_digits
+from sklearn.neural_network import BernoulliRBM
+
+digits = load_digits()
+
+X = (digits.data > 8).astype(float)
+
+# First RBM layer
+rbm1 = BernoulliRBM(
+    n_components=64,
+    learning_rate=0.05,
+    n_iter=10,
+    random_state=42
+)
+
+H1 = rbm1.fit_transform(X)
+
+# Second RBM layer
+rbm2 = BernoulliRBM(
+    n_components=32,
+    learning_rate=0.05,
+    n_iter=10,
+    random_state=42
+)
+
+H2 = rbm2.fit_transform(H1)
+
+print("Original Data Shape:", X.shape)
+print("First Layer Shape:", H1.shape)
+print("Second Layer Shape:", H2.shape)
+
+plt.imshow(H2[:30], aspect='auto', cmap='viridis')
+plt.title("Deep Belief Network Features")
+plt.xlabel("Hidden Features")
+plt.ylabel("Samples")
+plt.colorbar()
+plt.show()
