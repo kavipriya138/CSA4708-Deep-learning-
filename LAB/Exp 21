@@ -1,0 +1,28 @@
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.decomposition import FactorAnalysis
+from sklearn.preprocessing import StandardScaler
+
+np.random.seed(42)
+
+X = np.random.randn(200, 5)
+
+X[:,1] = X[:,0] + np.random.randn(200)*0.2
+X[:,2] = X[:,0]*0.5 + np.random.randn(200)*0.3
+
+X = StandardScaler().fit_transform(X)
+
+fa = FactorAnalysis(n_components=2)
+
+X_factor = fa.fit_transform(X)
+
+print("Factor Loadings:")
+print(fa.components_)
+
+plt.scatter(X_factor[:,0], X_factor[:,1])
+
+plt.title("Factor Analysis")
+plt.xlabel("Factor 1")
+plt.ylabel("Factor 2")
+plt.grid()
+plt.show()
