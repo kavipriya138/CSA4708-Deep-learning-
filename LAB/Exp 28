@@ -1,0 +1,34 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+np.random.seed(42)
+
+# Input layer
+V = np.random.randint(0, 2, (1, 6))
+
+# Two hidden layers
+W1 = np.random.randn(6, 4)*0.1
+W2 = np.random.randn(4, 3)*0.1
+
+def sigmoid(x):
+    return 1/(1+np.exp(-x))
+
+# Forward propagation
+H1 = sigmoid(np.dot(V,W1))
+H2 = sigmoid(np.dot(H1,W2))
+
+# Reconstruction
+R1 = sigmoid(np.dot(H2,W2.T))
+R2 = sigmoid(np.dot(R1,W1.T))
+
+print("Visible Input:", V)
+print("Hidden Layer 1:", H1)
+print("Hidden Layer 2:", H2)
+print("Reconstructed Input:", R2)
+
+plt.plot(V[0], label="Original")
+plt.plot(R2[0], label="Reconstructed")
+
+plt.title("Deep Boltzmann Machine")
+plt.legend()
+plt.show()
