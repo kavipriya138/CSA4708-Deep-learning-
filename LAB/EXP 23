@@ -1,0 +1,30 @@
+import networkx as nx
+import matplotlib.pyplot as plt
+
+# Create Bayesian Network
+G = nx.DiGraph()
+
+G.add_edges_from([
+    ("Cloudy", "Rain"),
+    ("Cloudy", "Sprinkler"),
+    ("Rain", "Wet Grass"),
+    ("Sprinkler", "Wet Grass")
+])
+
+pos = nx.spring_layout(G, seed=42)
+
+nx.draw(
+    G,
+    pos,
+    with_labels=True,
+    node_color='lightgreen',
+    node_size=3000,
+    font_size=10,
+    arrows=True
+)
+
+plt.title("Bayesian Network")
+plt.show()
+
+print("Nodes:", G.nodes())
+print("Edges:", G.edges())
