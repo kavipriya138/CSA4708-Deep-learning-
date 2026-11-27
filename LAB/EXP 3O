@@ -1,0 +1,38 @@
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.metrics import mean_squared_error
+
+np.random.seed(42)
+
+# Real data
+real = np.random.normal(0,1,1000)
+
+# Generated data
+generated = np.random.normal(0,0.9,1000)
+
+# Evaluation
+real_mean = np.mean(real)
+generated_mean = np.mean(generated)
+
+real_std = np.std(real)
+generated_std = np.std(generated)
+
+mse = mean_squared_error(real, generated)
+
+print("Real Mean:", real_mean)
+print("Generated Mean:", generated_mean)
+
+print("Real Standard Deviation:", real_std)
+print("Generated Standard Deviation:", generated_std)
+
+print("Mean Squared Error:", mse)
+
+# Distribution comparison
+plt.hist(real, bins=30, alpha=0.5, label="Real Data")
+plt.hist(generated, bins=30, alpha=0.5, label="Generated Data")
+
+plt.title("Generative Model Comparison")
+plt.xlabel("Values")
+plt.ylabel("Frequency")
+plt.legend()
+plt.show()
