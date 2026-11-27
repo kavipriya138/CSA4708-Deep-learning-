@@ -1,0 +1,50 @@
+import numpy as np
+import matplotlib.pyplot as plt
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import SimpleRNN, LSTM, Dense
+
+data = np.sin(np.arange(1000)*0.02)
+
+X = []
+y = []
+
+for i in range(20, len(data)):
+    X.append(data[i-20:i])
+    y.append(data[i])
+
+X = np.array(X).reshape(-1,20,1)
+y = np.array(y)
+
+X_train, X_test = X[:750], X[750:]
+y_train, y_test = y[:750], y[750:]
+
+results = {}
+
+# RNN
+rnn = Sequential([
+    SimpleRNN(32, input_shape=(20,1)),
+    Dense(1)
+])
+
+rnn.compile(optimizer='adam', loss='mse')
+rnn.fit(X_train, y_train, epochs=5, verbose=0)
+
+results['RNN'] = rnn.evaluate(X_test, y_test, verbose=0)
+
+# LSTM
+lstm = Sequential([
+    LSTM(32, input_shape=(20,1)),
+    Dense(1)
+])
+
+lstm.compile(optimizer='adam', loss='mse')
+lstm.fit(X_train, y_train, epochs=5, verbose=0)
+
+results['LSTM'] = lstm.evaluate(X_test, y_test, verbose=0)
+
+print("Performance:", results)
+
+plt.bar(results.keys(), results.values())
+plt.title("RNN vs LSTM")
+plt.ylabel("Mean Squared Error")
+plt.show()
