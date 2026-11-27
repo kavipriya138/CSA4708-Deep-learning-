@@ -1,0 +1,31 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+W = 1.5
+steps = 30
+
+gradient = 1
+normal_gradients = []
+clipped_gradients = []
+
+for i in range(steps):
+
+    gradient *= W
+
+    normal_gradients.append(gradient)
+
+    clipped = np.clip(gradient, -5, 5)
+    clipped_gradients.append(clipped)
+
+plt.plot(normal_gradients, label="Without Clipping")
+plt.plot(clipped_gradients, label="With Clipping")
+
+plt.title("RNN Gradient Clipping")
+plt.xlabel("Time Steps")
+plt.ylabel("Gradient Magnitude")
+plt.legend()
+plt.grid()
+plt.show()
+
+print("Final Gradient:", normal_gradients[-1])
+print("Clipped Gradient:", clipped_gradients[-1])
