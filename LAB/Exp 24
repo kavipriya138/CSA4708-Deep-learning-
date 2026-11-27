@@ -1,0 +1,49 @@
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+np.random.seed(42)
+
+N = 10000
+
+# Cloudy variable
+cloudy = np.random.rand(N) < 0.3
+
+# Rain variable
+rain_prob = np.where(cloudy, 0.8, 0.2)
+rain = np.random.rand(N) < rain_prob
+
+# Sprinkler variable
+sprinkler_prob = np.where(cloudy, 0.1, 0.5)
+sprinkler = np.random.rand(N) < sprinkler_prob
+
+# Wet grass variable
+wet_prob = np.where(
+    rain & sprinkler, 0.99,
+    np.where(rain, 0.9,
+             np.where(sprinkler, 0.8, 0.01))
+)
+
+wet_grass = np.random.rand(N) < wet_prob
+
+df = pd.DataFrame({
+    "Cloudy": cloudy,
+    "Rain": rain,
+    "Sprinkler": sprinkler,
+    "Wet Grass": wet_grass
+})
+
+print(df.head())
+
+print("P(Wet Grass):", wet_grass.mean())
+
+print(
+    "P(Rain | Wet Grass):",
+    rain[wet_grass].mean()
+)
+
+df.mean().plot(kind='bar')
+
+plt.title("Graphical Model Probabilities")
+plt.ylabel("Probability")
+plt.show()
