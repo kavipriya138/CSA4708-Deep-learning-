@@ -1,0 +1,35 @@
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_iris
+from sklearn.decomposition import PCA
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import mean_squared_error
+
+iris = load_iris()
+
+X = StandardScaler().fit_transform(iris.data)
+
+errors = []
+
+for components in [1, 2, 3, 4]:
+
+    pca = PCA(n_components=components)
+
+    transformed = pca.fit_transform(X)
+
+    reconstructed = pca.inverse_transform(transformed)
+
+    error = mean_squared_error(X, reconstructed)
+
+    errors.append(error)
+
+    print("Components:", components)
+    print("Reconstruction Error:", error)
+
+plt.plot([1,2,3,4], errors, marker='o')
+
+plt.title("PCA Reconstruction Error")
+plt.xlabel("Number of Components")
+plt.ylabel("Mean Squared Error")
+plt.grid()
+plt.show()
