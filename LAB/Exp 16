@@ -1,0 +1,33 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+# RNN parameters
+W = 0.8
+inputs = [0.2, 0.4, 0.6, 0.8]
+
+hidden = [0]
+
+# Forward propagation
+for x in inputs:
+    h = np.tanh(W*hidden[-1] + x)
+    hidden.append(h)
+
+print("Hidden States:", hidden)
+
+# Backpropagation Through Time
+gradient = 1
+gradients = []
+
+for i in range(4, 0, -1):
+
+    gradient = gradient * W * (1-hidden[i]**2)
+    gradients.append(gradient)
+
+print("Gradients:", gradients)
+
+plt.plot(gradients, marker='o')
+plt.title("BPTT Gradient Analysis")
+plt.xlabel("Time Step")
+plt.ylabel("Gradient")
+plt.grid()
+plt.show()
