@@ -1,0 +1,50 @@
+import tensorflow as tf
+import matplotlib.pyplot as plt
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Conv2D, MaxPooling2D, Flatten, Dense
+
+(X_train, y_train), (X_test, y_test) = tf.keras.datasets.mnist.load_data()
+
+X_train = X_train[:8000].reshape(-1,28,28,1)/255.0
+X_test = X_test[:1500].reshape(-1,28,28,1)/255.0
+
+y_train = y_train[:8000]
+y_test = y_test[:1500]
+
+results = {}
+
+for filters in [16, 32, 64]:
+
+    model = Sequential([
+        Conv2D(filters, (3,3), activation='relu',
+               input_shape=(28,28,1)),
+        MaxPooling2D(),
+        Flatten(),
+        Dense(10, activation='softmax')
+    ])
+
+    model.compile(
+        optimizer='adam',
+        loss='sparse_categorical_crossentropy',
+        metrics=['accuracy']
+    )
+
+    model.fit(
+        X_train, y_train,
+        epochs=2,
+        verbose=0
+    )
+
+    loss, accuracy = model.evaluate(
+        X_test, y_test, verbose=0
+    )
+
+    results[filters] = accuracy
+
+print("Architecture Comparison:", results)
+
+plt.bar(results.keys(), results.values())
+plt.xlabel("Number of Filters")
+plt.ylabel("Accuracy")
+plt.title("CNN Hyperparameter Comparison")
+plt.show()
