@@ -1,0 +1,44 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+np.random.seed(42)
+
+visible = np.array([1, 0, 1, 0])
+
+W = np.random.randn(4, 3)*0.1
+
+visible_bias = np.zeros(4)
+hidden_bias = np.zeros(3)
+
+def sigmoid(x):
+    return 1/(1+np.exp(-x))
+
+# Hidden layer
+hidden_prob = sigmoid(
+    np.dot(visible, W) + hidden_bias
+)
+
+hidden = (hidden_prob > 0.5).astype(int)
+
+# Reconstruction
+visible_prob = sigmoid(
+    np.dot(hidden, W.T) + visible_bias
+)
+
+reconstructed = (visible_prob > 0.5).astype(int)
+
+# Energy calculation
+energy = -np.dot(visible, visible_bias) \
+         -np.dot(hidden, hidden_bias) \
+         -np.dot(visible, np.dot(W, hidden))
+
+print("Original Input:", visible)
+print("Hidden Layer:", hidden)
+print("Reconstructed:", reconstructed)
+print("Energy:", energy)
+
+plt.bar(range(4), visible, label="Original")
+plt.plot(range(4), visible_prob, 'ro-', label="Reconstructed")
+plt.legend()
+plt.title("RBM Reconstruction")
+plt.show()
